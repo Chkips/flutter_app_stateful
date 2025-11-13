@@ -10,7 +10,7 @@ class MyWidget extends StatefulWidget {
 }
 
 class _MyWidgetState extends State<MyWidget> {
-  int compteur = 0; // variable du compteur
+  int compteur = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -22,35 +22,47 @@ class _MyWidgetState extends State<MyWidget> {
             children: [
               Text("Atelier 4 - StatefulWidget"),
               Text("La valeur du compteur est : $compteur"),
-              SizedBox(height: 20), // petit espace entre le texte et les boutons
+              SizedBox(height: 20),
+
+              // --- LES 3 ICONBUTTON (version finale) ---
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  ElevatedButton(
+                  IconButton(
                     onPressed: () {
                       setState(() {
                         compteur--;
                       });
                     },
-                    child: Text("-"),
+                    icon: Icon(Icons.remove),
+                    iconSize: 40,
+                    color: Colors.red,
                   ),
+
                   SizedBox(width: 10),
-                  ElevatedButton(
+
+                  IconButton(
                     onPressed: () {
                       setState(() {
                         compteur = 0;
                       });
                     },
-                    child: Text("Reset"),
+                    icon: Icon(Icons.refresh),
+                    iconSize: 40,
+                    color: Colors.blue,
                   ),
+
                   SizedBox(width: 10),
-                  ElevatedButton(
+
+                  IconButton(
                     onPressed: () {
                       setState(() {
                         compteur++;
                       });
                     },
-                    child: Text("+"),
+                    icon: Icon(Icons.add),
+                    iconSize: 40,
+                    color: Colors.green,
                   ),
                 ],
               ),
